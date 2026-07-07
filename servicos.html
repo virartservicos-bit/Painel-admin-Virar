@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>
+  window.location.replace('/servicos')
+</script>
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffdad6",
+              "on-surface": "#eae1db",
+              "surface-bright": "#3d3835",
+              "on-primary-fixed-variant": "#574500",
+              "on-secondary-fixed-variant": "#4d453e",
+              "surface-dim": "#161310",
+              "secondary-container": "#4d453e",
+              "outline": "#99907c",
+              "surface-tint": "#e9c349",
+              "secondary": "#d0c4bb",
+              "on-tertiary-fixed": "#231a0e",
+              "on-primary": "#3c2f00",
+              "on-secondary-fixed": "#211a15",
+              "tertiary-container": "#c0b09d",
+              "primary-fixed": "#ffe088",
+              "on-tertiary-fixed-variant": "#504536",
+              "on-primary-container": "#554300",
+              "surface-container-lowest": "#110d0b",
+              "surface-container-high": "#2e2926",
+              "on-tertiary": "#392f21",
+              "on-surface-variant": "#d0c5af",
+              "error-container": "#93000a",
+              "on-error": "#690005",
+              "on-secondary": "#362f29",
+              "tertiary-fixed-dim": "#d5c4b1",
+              "surface-container-low": "#1f1b18",
+              "on-secondary-container": "#bfb3aa",
+              "surface-variant": "#393430",
+              "surface-container": "#231f1c",
+              "background": "#161310",
+              "on-background": "#eae1db",
+              "tertiary-fixed": "#f1e0cc",
+              "inverse-on-surface": "#342f2c",
+              "secondary-fixed": "#ede0d6",
+              "inverse-primary": "#735c00",
+              "surface": "#161310",
+              "outline-variant": "#4d4635",
+              "on-tertiary-container": "#4e4334",
+              "error": "#ffb4ab",
+              "surface-container-highest": "#393430",
+              "primary-container": "#d4af37",
+              "tertiary": "#dccbb8",
+              "primary-fixed-dim": "#e9c349",
+              "primary": "#f2ca50",
+              "inverse-surface": "#eae1db",
+              "secondary-fixed-dim": "#d0c4bb",
+              "on-primary-fixed": "#241a00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #F2CA50 0%, #D4AF37 100%);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #161310;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E2926;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-x-hidden">
+<!-- Shared SideNavBar Component -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-[#1F1B18] flex flex-col py-8 pr-4 z-40">
+<div class="px-8 mb-10">
+<h1 class="text-xl font-serif text-[#F2CA50]">VIRAR</h1>
+<p class="font-['Manrope'] font-medium text-sm text-[#EAE1DB] opacity-50">Sanctuary Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out group" href="admin.html">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out group" href="funerarias.html">
+<span class="material-symbols-outlined mr-4" data-icon="account_balance">account_balance</span>
+<span class="font-['Manrope'] font-medium text-sm">Funerárias</span>
+</a>
+<!-- Active State: Serviços -->
+<a class="flex items-center px-8 py-3 bg-[#2E2926] text-[#F2CA50] rounded-r-full border-l-4 border-[#D4AF37] translate-x-1 transition-transform group" href="servicos.html">
+<span class="material-symbols-outlined mr-4" data-icon="settings_heart">settings_heart</span>
+<span class="font-['Manrope'] font-medium text-sm">Serviços</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out group" href="regioes.html">
+<span class="material-symbols-outlined mr-4" data-icon="map">map</span>
+<span class="font-['Manrope'] font-medium text-sm">Regiões</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out group" href="planos.html">
+<span class="material-symbols-outlined mr-4" data-icon="payments">payments</span>
+<span class="font-['Manrope'] font-medium text-sm">Planos</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out group" href="usuarios.html">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+<span class="font-['Manrope'] font-medium text-sm">Usuários</span>
+</a>
+</nav>
+<div class="px-8 mt-auto flex items-center gap-3 border-t border-[#2E2926] pt-8">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20 overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="professional portrait of a mature male executive in a dark tailored suit with neutral background and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCLR_HSdX4iNmCLHvBh4qvBovTRF84w4hNw1zPYiNFauCDdi62KfJuOkrivXE_jkjaeQGTsrMC7ehQt8sCPh4DfOvs6js44XmluBFZdAM7wzJr_BIQNmwpDAyoi_4cmqLjeDvnsetUpbEY_OVTNMTSTVpFMFlRQnS82xbEgACRPEO1nwrFwkUWFu4q02nHuRd5W8hBGItEYitZhdqvQeLMBOq69Syh2fzIYLHQAsHPwWH26lql72Q9x03nRC1kSRRFOqfisilvk50L"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Admin</p>
+<p class="text-[10px] text-on-surface/50">Sair do Sistema</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen p-10 bg-surface">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-16">
+<div class="max-w-2xl">
+<span class="text-primary-fixed-dim text-xs tracking-[0.2em] uppercase font-bold mb-4 block">Gerenciamento de Catálogo</span>
+<h2 class="text-4xl font-headline font-normal text-on-surface mb-2">Serviços</h2>
+<p class="text-on-surface-variant max-w-md">Configure e monitore a oferta de serviços em todas as unidades da Eterna Sanctuary.</p>
+</div>
+<button class="premium-gradient text-on-primary-container px-6 py-3 rounded-md flex items-center gap-2 font-bold text-sm hover:opacity-90 transition-all shadow-lg active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                Adicionar Serviço
+            </button>
+</header>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-lg border-b border-primary/20">
+<p class="text-xs text-on-surface/50 uppercase tracking-widest mb-2 font-bold">Total Serviços</p>
+<h3 class="text-3xl font-headline text-primary">24</h3>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<p class="text-xs text-on-surface/50 uppercase tracking-widest mb-2 font-bold">Ativos</p>
+<h3 class="text-3xl font-headline text-on-surface">18</h3>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg">
+<p class="text-xs text-on-surface/50 uppercase tracking-widest mb-2 font-bold">Em Revisão</p>
+<h3 class="text-3xl font-headline text-on-surface">04</h3>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg overflow-hidden relative">
+<div class="relative z-10">
+<p class="text-xs text-on-surface/50 uppercase tracking-widest mb-2 font-bold">Média Mensal</p>
+<h3 class="text-3xl font-headline text-on-surface">R$ 12.4k</h3>
+</div>
+<div class="absolute bottom-0 right-0 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</section>
+<!-- Table Management Section -->
+<div class="bg-surface-container-low rounded-lg overflow-hidden border border-outline-variant/10">
+<div class="p-6 flex justify-between items-center bg-surface-container-high/40 border-b border-outline-variant/10">
+<div class="flex items-center gap-4 bg-surface-container-highest px-4 py-2 rounded-sm border border-outline-variant/10 min-w-[320px]">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface w-full p-0 placeholder:text-on-surface-variant/50" placeholder="Filtrar serviços..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-surface/40 text-[11px] uppercase tracking-[0.15em] border-b border-outline-variant/10">
+<th class="px-8 py-5 font-bold">Serviço</th>
+<th class="px-8 py-5 font-bold">Categoria</th>
+<th class="px-8 py-5 font-bold">Casas Associadas</th>
+<th class="px-8 py-5 font-bold text-center">Status</th>
+<th class="px-8 py-5 font-bold text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<!-- Service Row 1 -->
+<tr class="hover:bg-surface-container-high/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded flex items-center justify-center border border-outline-variant/10 group-hover:border-primary/30 transition-colors overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100" data-alt="serene high-end cremation urn on a pedestal with soft ethereal golden lighting and dark velvet background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAziK0XLps1EogBWV3HfeefLjez4NHKztg644r_ekKKWuHMC-0IsNIwwE2kXFGFtJFBjfuhWOXXPrmOPGNe7xPJP-p2uVFPnVkmHEMZ_Gdimvncjhkp185wqB0iSXevfTL2IZA9UdC39-CBWEcIZu7FHxCysGp27ggvGZzjTvTV1Bwm5NVcBWUBH1Cvra7SkUlcT9ZuELZmm7pdTyDH1ZhfB8FkyrOw93O3_5utbkAdBbBOksGJDHKJV_6RePB6mvKRVMXc3vWF-FwZ"/>
+</div>
+<div>
+<p class="font-headline text-on-surface text-lg">Cremação Premium</p>
+<p class="text-xs text-on-surface-variant font-medium">Ref: SRV-001</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-tertiary-fixed-variant bg-tertiary-fixed-dim/10 px-2 py-1 rounded-sm border border-tertiary-fixed-dim/20">Funeral</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">12</span>
+<span class="text-xs text-on-surface-variant opacity-50">unidades</span>
+</div>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#4ADE80] bg-[#4ADE80]/5 px-2.5 py-1 rounded-full border border-[#4ADE80]/20">
+<span class="w-1 h-1 rounded-full bg-[#4ADE80]"></span>
+                                Ativo
+                            </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors hover:bg-error/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Service Row 2 -->
+<tr class="hover:bg-surface-container-high/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded flex items-center justify-center border border-outline-variant/10 group-hover:border-primary/30 transition-colors overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100" data-alt="quiet luxury wake room with candle light soft fabrics and elegant floral arrangements in a dark interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkDC9er0zz-LtMVVYZPmGqqw-jWVXv_0Nlg6k90wjEXkk-KZ94Uxq4Jn11ocTSGgiB2bT4uK2_uQD9K5r-KdpYmy02p2xMDM839UJFQ42GmIT5-WNFOGF6RuNm8qod8SeB85yrkjam6jL_-sTWntU1Ln7RJF7l7IvhtAtXrWK7iMW8VGyPnxfp_ehSE75fn-EHWNWoPFUaxbxN6iUtD5u4oza1GTDef59fxe8zOte-sLn8Oja5raxHK5x3V22wr-ZdFattqpozXLnF"/>
+</div>
+<div>
+<p class="font-headline text-on-surface text-lg">Velório Cerimonial</p>
+<p class="text-xs text-on-surface-variant font-medium">Ref: SRV-002</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-tertiary-fixed-variant bg-tertiary-fixed-dim/10 px-2 py-1 rounded-sm border border-tertiary-fixed-dim/20">Cerimônia</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">18</span>
+<span class="text-xs text-on-surface-variant opacity-50">unidades</span>
+</div>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#4ADE80] bg-[#4ADE80]/5 px-2.5 py-1 rounded-full border border-[#4ADE80]/20">
+<span class="w-1 h-1 rounded-full bg-[#4ADE80]"></span>
+                                Ativo
+                            </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors hover:bg-error/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Service Row 3 -->
+<tr class="hover:bg-surface-container-high/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded flex items-center justify-center border border-outline-variant/10 group-hover:border-primary/30 transition-colors overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100" data-alt="global map with connecting lines and a silhouette of a transport plane in soft gold and grey tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp4vY75Y0_rBKnLDGDWzTZ_ZwoFFtmFaLoXwPyigNuHOAH5M9MkQFA89Xln2chlRo2-OOMDys5zQcYfYnqmLnFjmDy4aFrJIvNdfFqKEk0n6kQVrPLbuflsh7eZ4vr9uIs_lX64U72zmeIAVVMkMRjAGfsY4zKOFhj1ksriot50cnd8K0ewI5M4fUJpkihJxs-Tv0_3pRbSJ1xD6StmOpcx9W30D52rIsGEqLBrsHYxbPwvxOSLNktoYrfoi1KbwZfcAFkZqb0PJdq"/>
+</div>
+<div>
+<p class="font-headline text-on-surface text-lg">Repatriação Internacional</p>
+<p class="text-xs text-on-surface-variant font-medium">Ref: SRV-003</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-tertiary-fixed-variant bg-tertiary-fixed-dim/10 px-2 py-1 rounded-sm border border-tertiary-fixed-dim/20">Logística</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">05</span>
+<span class="text-xs text-on-surface-variant opacity-50">unidades</span>
+</div>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#F2CA50] bg-[#F2CA50]/5 px-2.5 py-1 rounded-full border border-[#F2CA50]/20">
+<span class="w-1 h-1 rounded-full bg-[#F2CA50]"></span>
+                                Em Pausa
+                            </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors hover:bg-error/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Service Row 4 -->
+<tr class="hover:bg-surface-container-high/30 transition-colors group">
+<td class="px-8 py-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container rounded flex items-center justify-center border border-outline-variant/10 group-hover:border-primary/30 transition-colors overflow-hidden">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100" data-alt="ornate hand-lettered calligraphy on aged parchment paper with a fountain pen and soft moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq8rJmEVRzDXYcJ73FmKlmp6RV3ikaefWWrKtZiPzMNlWbz0gAMHWGzvz9x9TY2TCxmMrPHJtu8yRu1-PAusPUP3SpJz1eJ2Trxjsx-6GdmmcEGZmE5bhvrSHLaT1S2bUQRFTBl9xpLXR7nKFZqxpiNKcJMEzT4MjIMx_YFQ4z4y82uu6MUPGfWtifSP06cDzvj4olyVBsgatDLFBDhnOSfV2uyLXb92OBkCc3k4iwYZiYv5HtUm4KR2vt01SbTcxqc_xySvpDo0-I"/>
+</div>
+<div>
+<p class="font-headline text-on-surface text-lg">Memorial Digital</p>
+<p class="text-xs text-on-surface-variant font-medium">Ref: SRV-004</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-xs text-on-tertiary-fixed-variant bg-tertiary-fixed-dim/10 px-2 py-1 rounded-sm border border-tertiary-fixed-dim/20">Digital</span>
+</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-2">
+<span class="text-on-surface font-semibold">24</span>
+<span class="text-xs text-on-surface-variant opacity-50">unidades</span>
+</div>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#4ADE80] bg-[#4ADE80]/5 px-2.5 py-1 rounded-full border border-[#4ADE80]/20">
+<span class="w-1 h-1 rounded-full bg-[#4ADE80]"></span>
+                                Ativo
+                            </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors hover:bg-primary/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors hover:bg-error/5 rounded">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<footer class="p-6 bg-surface-container border-t border-outline-variant/10 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Mostrando 1-4 de 24 serviços registrados</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/20 text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant text-xs hover:text-primary transition-all">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant text-xs hover:text-primary transition-all">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/20 text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</footer>
+</div>
+<!-- System Notification Section (Minimalist) -->
+<section class="mt-12 flex gap-8 items-start opacity-70 hover:opacity-100 transition-opacity">
+<div class="flex-1 border-l-2 border-primary/20 pl-6">
+<h4 class="text-primary-fixed-dim text-[10px] uppercase tracking-widest font-bold mb-1">Log de Atividade Recente</h4>
+<p class="text-xs text-on-surface-variant italic">"Repatriação Internacional" foi atualizado por Admin às 09:42 hoje.</p>
+</div>
+<div class="flex-1 border-l-2 border-outline-variant/20 pl-6">
+<h4 class="text-on-surface-variant text-[10px] uppercase tracking-widest font-bold mb-1">Integridade do Catálogo</h4>
+<p class="text-xs text-on-surface-variant">Todas as unidades estão sincronizadas com a tabela de preços global.</p>
+</div>
+</section>
+</main>
+<!-- Footer Component Integration (Minimal version for Admin) -->
+<footer class="ml-64 w-auto py-12 px-8 bg-[#161310] border-t border-[#EAE1DB]/5">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto">
+<div class="font-serif text-lg text-[#F2CA50]">VIRAR</div>
+<p class="font-['Manrope'] text-xs tracking-widest text-[#EAE1DB] opacity-50"> 2024 VIRAR. Todos os direitos reservados.</p>
+<div class="flex gap-6">
+<a class="font-['Manrope'] text-xs tracking-widest text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Políticas de Privacidade</a>
+<a class="font-['Manrope'] text-xs tracking-widest text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Compliance</a>
+</div>
+</div>
+</footer>
+</body></html>

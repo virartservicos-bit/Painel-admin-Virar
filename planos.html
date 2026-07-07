@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>
+  window.location.replace('/planos')
+</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffdad6",
+              "on-surface": "#eae1db",
+              "surface-bright": "#3d3835",
+              "on-primary-fixed-variant": "#574500",
+              "on-secondary-fixed-variant": "#4d453e",
+              "surface-dim": "#161310",
+              "secondary-container": "#4d453e",
+              "outline": "#99907c",
+              "surface-tint": "#e9c349",
+              "secondary": "#d0c4bb",
+              "on-tertiary-fixed": "#231a0e",
+              "on-primary": "#3c2f00",
+              "on-secondary-fixed": "#211a15",
+              "tertiary-container": "#c0b09d",
+              "primary-fixed": "#ffe088",
+              "on-tertiary-fixed-variant": "#504536",
+              "on-primary-container": "#554300",
+              "surface-container-lowest": "#110d0b",
+              "surface-container-high": "#2e2926",
+              "on-tertiary": "#392f21",
+              "on-surface-variant": "#d0c5af",
+              "error-container": "#93000a",
+              "on-error": "#690005",
+              "on-secondary": "#362f29",
+              "tertiary-fixed-dim": "#d5c4b1",
+              "surface-container-low": "#1f1b18",
+              "on-secondary-container": "#bfb3aa",
+              "surface-variant": "#393430",
+              "surface-container": "#231f1c",
+              "background": "#161310",
+              "on-background": "#eae1db",
+              "tertiary-fixed": "#f1e0cc",
+              "inverse-on-surface": "#342f2c",
+              "secondary-fixed": "#ede0d6",
+              "inverse-primary": "#735c00",
+              "surface": "#161310",
+              "outline-variant": "#4d4635",
+              "on-tertiary-container": "#4e4334",
+              "error": "#ffb4ab",
+              "surface-container-highest": "#393430",
+              "primary-container": "#d4af37",
+              "tertiary": "#dccbb8",
+              "primary-fixed-dim": "#e9c349",
+              "primary": "#f2ca50",
+              "inverse-surface": "#eae1db",
+              "secondary-fixed-dim": "#d0c4bb",
+              "on-primary-fixed": "#241a00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #161310;
+        color: #eae1db;
+        font-family: 'Manrope', sans-serif;
+      }
+      .gold-gradient {
+        background: linear-gradient(135deg, #f2ca50 0%, #d4af37 100%);
+      }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-[#1F1B18] flex flex-col py-8 pr-4 z-40">
+<div class="px-8 mb-12">
+<h1 class="text-xl font-serif text-[#F2CA50]">VIRAR</h1>
+<p class="font-['Manrope'] font-medium text-sm text-[#EAE1DB] opacity-60">Sanctuary Management</p>
+</div>
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center gap-4 px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out font-['Manrope'] font-medium text-sm" href="admin.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out font-['Manrope'] font-medium text-sm" href="funerarias.html">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span>Funerárias</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out font-['Manrope'] font-medium text-sm" href="servicos.html">
+<span class="material-symbols-outlined" data-icon="settings_heart">settings_heart</span>
+<span>Serviços</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out font-['Manrope'] font-medium text-sm" href="regioes.html">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Regiões</span>
+</a>
+<!-- Active Tab: Planos -->
+<a class="flex items-center gap-4 px-8 py-3 bg-[#2E2926] text-[#F2CA50] rounded-r-full border-l-4 border-[#D4AF37] font-['Manrope'] font-medium text-sm translate-x-1 transition-transform" href="planos.html">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Planos</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out font-['Manrope'] font-medium text-sm" href="usuarios.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Usuários</span>
+</a>
+</nav>
+<div class="mt-auto px-8 pt-8 border-t border-[#2E2926]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Administrator Profile" class="w-full h-full object-cover opacity-80" data-alt="Close-up portrait of a professional male administrator in a dark studio setting with elegant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAECXWNQku5Fp8jxDciMAK1SOftd3q3ydJZASo7BQ3ZZr3IfskL3Pd8pFya8DaWCP5dViSjG5pVLYzK9DSgGH030qbHhEvyt_RtLbIGPLu4TGWMUVecxr6kVH1PgtISZ_P1zJZif-ffxB767XJYb-xVzIlGnkZMF8IpVD1tukRSWcY1J1-S_Or7nIkJeLjhM0VtlF0jnsbNqsVd7AqzymigWDioyOqpxBi-l1HLWdsaJq9j1kwauIYz4tfd6wO-DH4Oo35rtbwVLXUY"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Admin</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Premium Access</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 min-h-screen p-12 bg-surface">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-16">
+<div>
+<h2 class="text-4xl font-headline italic text-on-surface mb-2">Planos de Assinatura</h2>
+<p class="text-on-surface-variant font-body max-w-lg">Gerencie os pacotes de serviços, precificação e níveis de visibilidade para as funerárias parceiras do santuário.</p>
+</div>
+<button class="gold-gradient text-on-primary-container px-6 py-3 rounded-md font-label font-bold text-sm flex items-center gap-2 shadow-lg hover:brightness-110 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+                Criar Novo Plano
+            </button>
+</header>
+<!-- Gateway Status Glass Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center justify-between backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-xs font-label text-primary uppercase tracking-widest">Gateway Principal</p>
+<h3 class="text-lg font-headline">Stripe Integration</h3>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-green-900/20 text-green-400 rounded-full text-[10px] font-bold uppercase border border-green-500/20">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                    Ativo
+                </div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center justify-between backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+</div>
+<div>
+<p class="text-xs font-label text-primary uppercase tracking-widest">Gateway Secundário</p>
+<h3 class="text-lg font-headline">Mercado Pago</h3>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-green-900/20 text-green-400 rounded-full text-[10px] font-bold uppercase border border-green-500/20">
+<span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
+                    Conectado
+                </div>
+</div>
+</div>
+<!-- Plans Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+<!-- Plan Card: Econômico -->
+<div class="bg-surface-container-low flex flex-col rounded-lg overflow-hidden transition-all hover:bg-surface-container hover:translate-y-[-4px]">
+<div class="p-8 border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-6">
+<span class="text-[10px] font-label font-bold tracking-[0.2em] text-on-surface-variant uppercase px-3 py-1 bg-surface-container-high rounded-full">Nível Bronze</span>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label text-on-surface-variant">PAUSADO</span>
+<div class="w-8 h-4 bg-outline-variant/20 rounded-full relative">
+<div class="absolute left-1 top-1 w-2 h-2 bg-on-surface-variant rounded-full"></div>
+</div>
+</div>
+</div>
+<h4 class="text-2xl font-headline mb-1">Econômico</h4>
+<div class="flex items-baseline gap-1 mt-4">
+<span class="text-on-surface-variant font-serif">R$</span>
+<span class="text-4xl font-headline text-primary">249</span>
+<span class="text-on-surface-variant font-label text-sm">/mês</span>
+</div>
+</div>
+<div class="p-8 space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Assinantes Ativos</span>
+<span class="text-on-surface font-bold">142</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Destaque na Busca</span>
+<span class="text-on-surface font-bold">Baixo</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Comissão Portal</span>
+<span class="text-on-surface font-bold">12%</span>
+</div>
+</div>
+<div class="mt-auto p-8 pt-0">
+<button class="w-full py-2 border border-outline-variant/30 text-xs font-bold uppercase tracking-widest hover:bg-surface-container-high transition-colors">
+                        Editar Detalhes
+                    </button>
+</div>
+</div>
+<!-- Plan Card: Padrão -->
+<div class="bg-surface-container-high flex flex-col rounded-lg overflow-hidden transition-all hover:bg-surface-variant ring-1 ring-primary/20 relative">
+<div class="absolute top-0 right-0 bg-primary px-4 py-1 text-[10px] font-bold text-on-primary uppercase tracking-widest">Mais Popular</div>
+<div class="p-8 border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-6">
+<span class="text-[10px] font-label font-bold tracking-[0.2em] text-primary uppercase px-3 py-1 bg-primary/10 rounded-full">Nível Prata</span>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label text-primary">ATIVO</span>
+<div class="w-8 h-4 bg-primary/30 rounded-full relative">
+<div class="absolute right-1 top-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<h4 class="text-2xl font-headline mb-1 text-primary">Padrão</h4>
+<div class="flex items-baseline gap-1 mt-4">
+<span class="text-on-surface-variant font-serif">R$</span>
+<span class="text-4xl font-headline text-primary">590</span>
+<span class="text-on-surface-variant font-label text-sm">/mês</span>
+</div>
+</div>
+<div class="p-8 space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Assinantes Ativos</span>
+<span class="text-on-surface font-bold">389</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Destaque na Busca</span>
+<span class="text-on-surface font-bold">Médio</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Comissão Portal</span>
+<span class="text-on-surface font-bold">8%</span>
+</div>
+</div>
+<div class="mt-auto p-8 pt-0">
+<button class="w-full py-2 border border-primary/40 text-xs font-bold uppercase tracking-widest text-primary hover:bg-primary/5 transition-colors">
+                        Editar Detalhes
+                    </button>
+</div>
+</div>
+<!-- Plan Card: Premium Gold -->
+<div class="bg-[#2E2926] flex flex-col rounded-lg overflow-hidden transition-all hover:brightness-110 shadow-2xl">
+<div class="h-1 gold-gradient"></div>
+<div class="p-8 border-b border-outline-variant/10">
+<div class="flex justify-between items-start mb-6">
+<span class="text-[10px] font-label font-bold tracking-[0.2em] text-primary uppercase px-3 py-1 bg-primary/10 rounded-full">Nível Ouro</span>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-label text-primary">ATIVO</span>
+<div class="w-8 h-4 bg-primary/30 rounded-full relative">
+<div class="absolute right-1 top-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+</div>
+<h4 class="text-2xl font-headline mb-1 text-primary">Premium Gold</h4>
+<div class="flex items-baseline gap-1 mt-4">
+<span class="text-on-surface-variant font-serif">R$</span>
+<span class="text-4xl font-headline text-primary">1.200</span>
+<span class="text-on-surface-variant font-label text-sm">/mês</span>
+</div>
+</div>
+<div class="p-8 space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Assinantes Ativos</span>
+<span class="text-on-surface font-bold">84</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Destaque na Busca</span>
+<span class="text-on-surface font-bold">Máximo</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Comissão Portal</span>
+<span class="text-on-surface font-bold">5%</span>
+</div>
+</div>
+<div class="mt-auto p-8 pt-0">
+<button class="w-full py-2 gold-gradient text-on-primary-container text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-90">
+                        Editar Detalhes
+                    </button>
+</div>
+</div>
+</div>
+<!-- Analytical List Layout (No Divider Mandate applied) -->
+<section class="bg-surface-container-low p-10 rounded-lg">
+<h3 class="text-xl font-headline mb-8 border-b border-outline-variant/5 pb-4">Atividade Recente de Cobrança</h3>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container rounded-lg group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-6">
+<div class="w-10 h-10 bg-surface-container-highest rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div>
+<p class="font-bold text-sm">Funerária São Pedro</p>
+<p class="text-xs text-on-surface-variant">Assinatura Premium Gold Renovada</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary">R$ 1.200,00</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Hoje, 14:20 • Stripe</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-6">
+<div class="w-10 h-10 bg-surface-container-highest rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div>
+<p class="font-bold text-sm">Memorial da Serra</p>
+<p class="text-xs text-on-surface-variant">Novo Plano Padrão Iniciado</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary">R$ 590,00</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Hoje, 09:15 • Mercado Pago</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 bg-surface-container rounded-lg group hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-6">
+<div class="w-10 h-10 bg-surface-container-highest rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div>
+<p class="font-bold text-sm">Serviços Unipax</p>
+<p class="text-xs text-on-surface-variant">Mensalidade Econômico Processada</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-primary">R$ 249,00</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Ontem, 21:00 • Stripe</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<button class="text-primary-fixed-dim font-label text-xs uppercase tracking-[0.2em] flex items-center gap-2 hover:opacity-80 transition-opacity">
+                    Ver Histórico Completo
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer Component (Execution from JSON) -->
+<footer class="ml-64 bg-[#161310] w-full py-12 px-8 border-t border-[#EAE1DB]/5">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto">
+<div class="font-serif text-lg text-[#F2CA50]">VIRAR</div>
+<div class="flex gap-8 font-['Manrope'] text-xs tracking-widest text-[#EAE1DB]">
+<a class="text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Políticas de Privacidade</a>
+<a class="text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Termos de Uso</a>
+<a class="text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Compliance</a>
+</div>
+<div class="text-[10px] text-[#EAE1DB] opacity-40 uppercase tracking-widest">
+                © 2024 VIRAR. Todos os direitos reservados.
+            </div>
+</div>
+</footer>
+</body></html>

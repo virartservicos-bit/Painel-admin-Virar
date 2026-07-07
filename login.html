@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script>
+  window.location.replace('/login')
+</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffdad6",
+              "surface-tint": "#e9c349",
+              "on-secondary-fixed-variant": "#4d453e",
+              "surface-dim": "#161310",
+              "surface-variant": "#393430",
+              "on-tertiary": "#392f21",
+              "on-secondary-container": "#bfb3aa",
+              "primary": "#f2ca50",
+              "on-tertiary-container": "#4e4334",
+              "on-surface-variant": "#d0c5af",
+              "tertiary-fixed": "#f1e0cc",
+              "surface-container-high": "#2e2926",
+              "on-tertiary-fixed-variant": "#504536",
+              "outline-variant": "#4d4635",
+              "primary-container": "#d4af37",
+              "on-surface": "#eae1db",
+              "inverse-surface": "#eae1db",
+              "surface": "#161310",
+              "secondary-fixed": "#ede0d6",
+              "surface-container": "#231f1c",
+              "error-container": "#93000a",
+              "surface-container-highest": "#393430",
+              "outline": "#99907c",
+              "primary-fixed-dim": "#e9c349",
+              "on-secondary": "#362f29",
+              "on-error": "#690005",
+              "surface-container-low": "#1f1b18",
+              "tertiary-fixed-dim": "#d5c4b1",
+              "secondary": "#d0c4bb",
+              "background": "#161310",
+              "tertiary-container": "#c0b09d",
+              "on-tertiary-fixed": "#231a0e",
+              "inverse-on-surface": "#342f2c",
+              "on-primary-fixed-variant": "#574500",
+              "tertiary": "#dccbb8",
+              "on-primary-fixed": "#241a00",
+              "inverse-primary": "#735c00",
+              "on-primary-container": "#554300",
+              "secondary-fixed-dim": "#d0c4bb",
+              "secondary-container": "#4d453e",
+              "on-secondary-fixed": "#211a15",
+              "on-primary": "#3c2f00",
+              "surface-container-lowest": "#110d0b",
+              "on-background": "#eae1db",
+              "primary-fixed": "#ffe088",
+              "error": "#ffb4ab",
+              "surface-bright": "#3d3835"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24
+    }
+.bg-login-hero {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuB-zCY85qtpLhtkwQ7mRRwdcx44TWHcWJ63bBsNvm94WTpVVUQ4gsS5G_210RtaaFwmp8p8lQ9v5y9KutbLtWAoOOKl_koNz4Vfk8t7waLqj2BtDEMM9Vqs7LoUWtksKwcsc2RwqzJXUaC8aWS8gRL5GdB8DgwMJl6uWgYno08pgTh6kdKPpBqnGYJsIOfwtcN9NqRO4ODNnBGt8g8kstYs0tBE6k9FvXOTP-wCOg9RTAocWp3oCyXxiO3qxzC6pSBm6XT4Q-053kNl);
+    background-size: cover;
+    background-position: center
+    }
+.glass-panel {
+    background: rgba(22, 19, 16, 0.6);
+    backdrop-filter: blur(12px)
+    }</style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<div class="min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Left Side: Atmospheric Hero -->
+<div class="hidden md:flex md:w-1/2 lg:w-3/5 relative bg-login-hero" data-alt="Atmospheric sunset over a serene classical garden with tall cypress trees, warm golden light reflecting on stone architecture and quiet water features.">
+<div class="absolute inset-0 bg-[#1E1A17]/85 mix-blend-multiply"></div><div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#1E1A17]/40 to-[#1E1A17]"></div>
+<div class="relative z-10 p-24 flex flex-col justify-between h-full">
+<div>
+<h1 class="text-primary text-3xl font-headline italic tracking-wider">VIRAR</h1>
+</div>
+<div class="max-w-md">
+<p class="text-on-surface/80 font-headline italic text-4xl leading-relaxed">
+                        Um santuário digital para preservar legados e honrar memórias.
+                    </p>
+</div>
+<div class="flex gap-4">
+<div class="w-12 h-[1px] bg-primary/50 mt-3"></div>
+</div>
+</div>
+</div>
+<!-- Right Side: Login/Signup Form -->
+<div class="flex-1 flex items-center justify-center p-8 md:p-12 lg:p-24 bg-surface relative">
+<div class="w-full max-w-[440px] z-10">
+<!-- Logo for mobile -->
+<div class="md:hidden mb-12 text-center">
+<h1 class="text-primary text-4xl font-headline italic tracking-wider">VIRAR</h1>
+</div>
+<!-- Form Card -->
+<div class="bg-surface-container-low p-10 rounded-lg shadow-2xl space-y-8">
+<!-- Form Header & Toggle -->
+<div class="space-y-6">
+<div class="flex items-center justify-between border-b border-outline-variant/20">
+<button id="loginTab" class="pb-4 px-2 text-primary border-b border-primary-container transition-all font-semibold text-sm uppercase tracking-widest">
+                                Login
+                            </button>
+<button id="signupTab" class="pb-4 px-2 text-on-surface/40 hover:text-on-surface/70 transition-all font-medium text-sm uppercase tracking-widest">
+                                Criar Conta
+                            </button>
+</div>
+<h2 class="text-2xl font-headline text-on-surface">Bem-vindo de volta</h2>
+<p class="text-on-surface/60 text-sm leading-relaxed">Acesse o seu portal e continue preservando a história da sua família.</p>
+</div>
+<!-- Fields -->
+<form class="space-y-5">
+<div>
+<label class="block text-[10px] uppercase tracking-widest text-on-surface/40 mb-1 ml-1" for="email">E-mail</label>
+<input class="w-full bg-surface-container-highest border-b border-outline-variant/20 rounded-sm px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors placeholder:text-on-surface/20" id="email" placeholder="seu@email.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block text-[10px] uppercase tracking-widest text-on-surface/40 mb-1 ml-1" for="password">Senha</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-b border-outline-variant/20 rounded-sm px-4 py-3 pr-12 text-on-surface focus:outline-none focus:border-primary transition-colors placeholder:text-on-surface/20" id="password" placeholder="••••••••" type="password"/>
+<button type="button" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-800 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" id="eyeIcon">visibility_off</span>
+</button>
+</div>
+<div class="flex justify-end">
+<a id="forgotPasswordLink" class="text-[10px] uppercase tracking-widest text-primary/70 hover:text-primary transition-colors" href="#">Esqueceu sua senha?</a>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-bold py-4 rounded-md shadow-lg shadow-primary/10 hover:brightness-110 active:scale-[0.98] transition-all uppercase tracking-widest text-xs mt-4" type="submit">
+                            Entrar na Plataforma
+                        </button>
+</form>
+</div>
+<!-- Footer Links -->
+<div class="mt-12 flex flex-col items-center gap-4">
+<p class="text-[10px] uppercase tracking-widest text-on-surface/30">
+                        2024 VIRAR
+                    </p>
+<div class="flex gap-6">
+<a class="text-[10px] uppercase tracking-widest text-on-surface/40 hover:text-primary transition-colors" href="#">Termos</a>
+<a class="text-[10px] uppercase tracking-widest text-on-surface/40 hover:text-primary transition-colors" href="#">Privacidade</a>
+<a class="text-[10px] uppercase tracking-widest text-on-surface/40 hover:text-primary transition-colors" href="#">Suporte</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Supabase Authentication Script -->
+<script>
+    // Configuração do Supabase
+    const supabaseUrl = 'https://ikahdkaccmpldstbcbpk.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlrYWhka2FjY21wbGRzdGJjYnBrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2ODgyMTEsImV4cCI6MjA4OTI2NDIxMX0.C1CBpGFAHobaEiaeABrJQNOjjrXsxR0AMgyViPR39gw';
+    
+    // Inicializar Supabase com tratamento de erro
+    let supabaseClient;
+    try {
+        supabaseClient = supabase.createClient(supabaseUrl, supabaseKey, {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true
+            }
+        });
+        console.log('Supabase client initialized successfully');
+    } catch (error) {
+        console.error('Error initializing Supabase:', error);
+        alert('Erro ao conectar com o servidor. Tente novamente mais tarde.');
+    }
+
+    // Verificar se usuário já está logado
+    let isRedirecting = false;
+    
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+        console.log('Auth state changed:', event, session?.user?.email);
+        
+        if (event === 'SIGNED_IN' && session?.user && !isRedirecting) {
+            isRedirecting = true;
+            console.log('User signed in, redirecting to admin...');
+            setTimeout(() => {
+                window.location.href = 'admin.html';
+            }, 1000);
+        }
+    });
+
+    // Esperar o DOM carregar
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Verificar sessão atual apenas se não estiver redirecionando
+        if (isRedirecting) return;
+        
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        console.log('Current session:', session?.user?.email);
+        
+        if (session?.user && window.location.pathname.includes('login.html')) {
+            isRedirecting = true;
+            console.log('User already logged in, redirecting to admin...');
+            window.location.href = 'admin.html';
+            return;
+        }
+        // Toggle password visibility
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        if (togglePasswordBtn && passwordInput && eyeIcon) {
+            togglePasswordBtn.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle icon
+                if (type === 'password') {
+                    eyeIcon.textContent = 'visibility_off';
+                } else {
+                    eyeIcon.textContent = 'visibility';
+                }
+            });
+        }
+
+        // Alternar entre Login e Cadastro
+        const loginBtn = document.getElementById('loginTab');
+        const signupBtn = document.getElementById('signupTab');
+        const formTitle = document.querySelector('.bg-surface-container-low h2');
+        const formDescription = document.querySelector('.bg-surface-container-low h2 + p');
+        const submitBtn = document.querySelector('form button[type="submit"]');
+
+        let isLogin = true;
+
+        if (loginBtn && signupBtn) {
+            loginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (!isLogin) toggleForm();
+            });
+
+            signupBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (isLogin) toggleForm();
+            });
+        }
+
+        function toggleForm() {
+            isLogin = !isLogin;
+            
+            if (isLogin) {
+                // Mostrar formulário de login
+                formTitle.textContent = 'Bem-vindo de volta';
+                formDescription.textContent = 'Acesse o seu portal e continue preservando a história da sua família.';
+                submitBtn.textContent = 'Entrar na Plataforma';
+                
+                // Atualizar botões de toggle
+                loginBtn.classList.add('text-primary', 'border-b', 'border-primary-container');
+                loginBtn.classList.remove('text-on-surface/40', 'hover:text-on-surface/70');
+                signupBtn.classList.remove('text-primary', 'border-b', 'border-primary-container');
+                signupBtn.classList.add('text-on-surface/40', 'hover:text-on-surface/70');
+            } else {
+                // Mostrar formulário de cadastro
+                formTitle.textContent = 'Criar sua conta';
+                formDescription.textContent = 'Junte-se ao santuário digital e comece a preservar memórias.';
+                submitBtn.textContent = 'Criar Conta';
+                
+                // Atualizar botões de toggle
+                signupBtn.classList.add('text-primary', 'border-b', 'border-primary-container');
+                signupBtn.classList.remove('text-on-surface/40', 'hover:text-on-surface/70');
+                loginBtn.classList.remove('text-primary', 'border-b', 'border-primary-container');
+                loginBtn.classList.add('text-on-surface/40', 'hover:text-on-surface/70');
+            }
+        }
+
+        // Manipular envio do formulário
+        if (document.querySelector('form')) {
+            document.querySelector('form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                const submitBtn = document.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Processando...';
+                submitBtn.disabled = true;
+
+                try {
+                    if (isLogin) {
+                        // Login
+                        const { data, error } = await supabaseClient.auth.signInWithPassword({
+                            email: email,
+                            password: password
+                        });
+                        
+                        if (error) throw error;
+                        
+                        showNotification('Login realizado com sucesso!', 'success');
+                    } else {
+                        // Cadastro automático como admin
+                        try {
+                            const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+                                email: email,
+                                password: password
+                            });
+                            
+                            if (authError) throw authError;
+                            
+                            // Criar profile como admin automaticamente
+                            if (authData.user) {
+                                const { error: profileError } = await supabaseClient
+                                    .from('profiles')
+                                    .upsert([{
+                                        id: authData.user.id,
+                                        email: email,
+                                        is_admin: true,
+                                        profile_type: 'admin'
+                                    }], { onConflict: 'id' });
+                                
+                                if (profileError) throw profileError;
+                            }
+                            
+                            showNotification('Conta de administrador criada com sucesso!', 'success');
+                        } catch (signUpError) {
+                            console.error('SignUp error:', signUpError);
+                            if (signUpError.message.includes('Failed to fetch')) {
+                                throw new Error('Erro de conexão com o servidor. Verifique sua internet e tente novamente.');
+                            }
+                            throw signUpError;
+                        }
+                    }
+                } catch (error) {
+                    let errorMessage = 'Ocorreu um erro. Tente novamente.';
+                    
+                    if (error.message.includes('Invalid login')) {
+                        errorMessage = 'E-mail ou senha incorretos.';
+                    } else if (error.message.includes('User already registered')) {
+                        errorMessage = 'Este e-mail já está em uso.';
+                    } else if (error.message.includes('Password should be at least')) {
+                        errorMessage = 'A senha deve ter pelo menos 6 caracteres.';
+                    } else if (error.message.includes('Invalid email')) {
+                        errorMessage = 'E-mail inválido.';
+                    }
+                    
+                    showNotification(errorMessage, 'error');
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Sistema de notificações
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transition-all transform translate-x-full`;
+            
+            if (type === 'success') {
+                notification.classList.add('bg-green-600', 'text-white');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-600', 'text-white');
+            } else {
+                notification.classList.add('bg-primary', 'text-on-primary');
+            }
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animar entrada
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Esqueceu a senha
+        const forgotLink = document.querySelector('a[href="#"]');
+        if (forgotLink && forgotLink.textContent.includes('Esqueceu')) {
+            forgotLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                const email = prompt('Digite seu e-mail para redefinir a senha:');
+                if (email) {
+                    supabase.auth.resetPasswordForEmail(email)
+                        .then(() => {
+                            showNotification('E-mail de redefinição enviado!', 'success');
+                        })
+                        .catch(() => {
+                            showNotification('Erro ao enviar e-mail de redefinição.', 'error');
+                        });
+                }
+            });
+        }
+    });
+</script>
+
+</body></html>

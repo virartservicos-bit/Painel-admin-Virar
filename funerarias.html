@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Funerárias - VIRAR Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#ffdad6",
+              "on-surface": "#eae1db",
+              "surface-bright": "#3d3835",
+              "on-primary-fixed-variant": "#574500",
+              "on-secondary-fixed-variant": "#4d453e",
+              "surface-dim": "#161310",
+              "secondary-container": "#4d453e",
+              "outline": "#99907c",
+              "surface-tint": "#e9c349",
+              "secondary": "#d0c4bb",
+              "on-tertiary-fixed": "#231a0e",
+              "on-primary": "#3c2f00",
+              "on-secondary-fixed": "#211a15",
+              "tertiary-container": "#c0b09d",
+              "primary-fixed": "#ffe088",
+              "on-tertiary-fixed-variant": "#504536",
+              "on-primary-container": "#554300",
+              "surface-container-lowest": "#110d0b",
+              "surface-container-high": "#2e2926",
+              "on-tertiary": "#392f21",
+              "on-surface-variant": "#d0c5af",
+              "error-container": "#93000a",
+              "on-error": "#690005",
+              "on-secondary": "#362f29",
+              "tertiary-fixed-dim": "#d5c4b1",
+              "surface-container-low": "#1f1b18",
+              "on-secondary-container": "#bfb3aa",
+              "surface-variant": "#393430",
+              "surface-container": "#231f1c",
+              "background": "#161310",
+              "on-background": "#eae1db",
+              "tertiary-fixed": "#f1e0cc",
+              "inverse-on-surface": "#342f2c",
+              "secondary-fixed": "#ede0d6",
+              "inverse-primary": "#735c00",
+              "surface": "#161310",
+              "outline-variant": "#4d4635",
+              "on-tertiary-container": "#4e4334",
+              "error": "#ffb4ab",
+              "surface-container-highest": "#393430",
+              "primary-container": "#d4af37",
+              "tertiary": "#dccbb8",
+              "primary-fixed-dim": "#e9c349",
+              "primary": "#f2ca50",
+              "inverse-surface": "#eae1db",
+              "secondary-fixed-dim": "#d0c4bb",
+              "on-primary-fixed": "#241a00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .bg-gold-gradient {
+        background: linear-gradient(135deg, #F2CA50 0%, #D4AF37 100%);
+      }
+    </style>
+<script>
+      // Configuração do Supabase
+      const { createClient } = supabase;
+      const supabaseClient = createClient(
+        'https://ikahdkaccmpldstbcbpk.supabase.co',
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlrYWhka2FjY21wbGRzdGJjYnBrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2ODgyMTEsImV4cCI6MjA4OTI2NDIxMX0.C1CBpGFAHobaEiaeABrJQNOjjrXsxR0AMgyViPR39gw'
+      );
+
+      // Carregar funerárias do banco de dados
+      async function carregarFunerarias() {
+        console.log('Iniciando carregamento de funerárias...');
+        try {
+          const { data, error } = await supabaseClient
+            .from('funerarias')
+            .select('*');
+          
+          console.log('Resposta do Supabase:', { data, error });
+          
+          if (error) {
+            console.error('Erro ao carregar funerárias:', error);
+            alert('Erro ao carregar funerárias: ' + error.message);
+            return;
+          }
+          
+          const tbody = document.querySelector('#funerarias-tbody');
+          tbody.innerHTML = '';
+          
+          console.log('Número de funerárias encontradas:', data ? data.length : 0);
+          
+          if (data && data.length > 0) {
+            data.forEach(funeraria => {
+              console.log('Processando funerária:', funeraria);
+              const tr = document.createElement('tr');
+              tr.className = 'group hover:bg-surface-container-low transition-colors';
+              tr.innerHTML = `
+                <td class="px-8 py-6">
+                  <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-primary-fixed-dim">
+                      <span class="material-symbols-outlined">church</span>
+                    </div>
+                    <div>
+                      <p class="font-headline text-lg">${funeraria.nome || 'Nome não informado'}</p>
+                      <p class="text-xs text-on-surface-variant">ID: ${funeraria.id || 'N/A'}</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-6">
+                  <span class="text-sm font-medium text-on-surface/80">${funeraria.regiao || 'Não informada'}</span>
+                </td>
+                <td class="px-8 py-6">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+                    <div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-primary">${funeraria.plano || 'Standard'}</span>
+                  </div>
+                </td>
+                <td class="px-8 py-6">
+                  <span class="inline-flex items-center gap-2 text-xs ${funeraria.status === 'ativo' ? 'text-emerald-400' : 'text-outline'} font-semibold">
+                    <span class="w-2 h-2 rounded-full ${funeraria.status === 'ativo' ? 'bg-emerald-400' : 'bg-outline'}"></span>
+                    ${funeraria.status === 'ativo' ? 'Ativo' : 'Inativo'}
+                  </span>
+                </td>
+                <td class="px-8 py-6 text-right">
+                  <div class="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <button class="p-2 text-outline hover:text-primary transition-colors">
+                      <span class="material-symbols-outlined text-lg">edit</span>
+                    </button>
+                    <button class="p-2 text-outline hover:text-error transition-colors">
+                      <span class="material-symbols-outlined text-lg">delete</span>
+                    </button>
+                  </div>
+                </td>
+              `;
+              tbody.appendChild(tr);
+            });
+          } else {
+            tbody.innerHTML = `
+              <tr>
+                <td colspan="5" class="px-8 py-12 text-center text-on-surface-variant">
+                  Nenhuma funerária cadastrada no momento.
+                </td>
+              </tr>
+            `;
+          }
+        } catch (err) {
+          console.error('Erro ao processar dados:', err);
+          alert('Erro ao processar dados: ' + err.message);
+        }
+      }
+
+      // Carregar dados quando a página for carregada
+      document.addEventListener('DOMContentLoaded', carregarFunerarias);
+      
+      // Auto-recarregar a cada 10 segundos para sempre ter dados atualizados
+      setInterval(carregarFunerarias, 10000);
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+<!-- SideNavBar Anchor -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-[#1F1B18] z-40 flex flex-col py-8 pr-4">
+<div class="px-8 mb-10">
+<h1 class="text-xl font-serif text-[#F2CA50]">VIRAR</h1>
+<p class="text-[10px] uppercase tracking-widest opacity-50 text-[#EAE1DB]">Sanctuary Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out group" href="admin.html">
+<span class="material-symbols-outlined mr-4 text-lg">dashboard</span>
+<span class="font-['Manrope'] font-medium text-sm">Dashboard</span>
+</a>
+<!-- Active State: Funerárias -->
+<a class="flex items-center px-8 py-3 bg-[#2E2926] text-[#F2CA50] rounded-r-full border-l-4 border-[#D4AF37] translate-x-1 transition-transform" href="funerarias.html">
+<span class="material-symbols-outlined mr-4 text-lg" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+<span class="font-['Manrope'] font-medium text-sm">Funerárias</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out" href="servicos.html">
+<span class="material-symbols-outlined mr-4 text-lg">settings_heart</span>
+<span class="font-['Manrope'] font-medium text-sm">Serviços</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out" href="regioes.html">
+<span class="material-symbols-outlined mr-4 text-lg">map</span>
+<span class="font-['Manrope'] font-medium text-sm">Regiões</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out" href="planos.html">
+<span class="material-symbols-outlined mr-4 text-lg">payments</span>
+<span class="font-['Manrope'] font-medium text-sm">Planos</span>
+</a>
+<a class="flex items-center px-8 py-3 text-[#EAE1DB] opacity-60 hover:bg-[#2E2926] hover:opacity-100 transition-colors duration-200 ease-in-out" href="usuarios.html">
+<span class="material-symbols-outlined mr-4 text-lg">group</span>
+<span class="font-['Manrope'] font-medium text-sm">Usuários</span>
+</a>
+</nav>
+<div class="px-8 pt-8 border-t border-[#2E2926]">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a senior administrator in a dark suit with soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdABI6ajiLzGiXneNURKhgg3PgqexQr-KqG8_8ZDp8ZSDPKJtepDJ0R5I7NZj0j95Ow86obcDp-F9yJWT2HFYooEp5r0zbO38i43HLWEA1lbC9j9mlpPl8CZoP6AeisZG2DN99OQeYVoHKcV1EXKLQaBAwwxRvotNS8TF5besM28FWgPb_THRmwiTAih31wcWdVWg8l-pxAlUM0dhtGOyQbFG5ABAt7g4fe4uFp5fAwTO2Y_NNYU5D-Dr7LlhniDzpAiFpMDIaQqin"/>
+</div>
+<div class="overflow-hidden">
+<p class="text-xs font-semibold truncate">Arthur Valente</p>
+<p class="text-[10px] opacity-50 truncate">Diretor Executivo</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 left-64 z-30 h-20 bg-[#161310] backdrop-blur-md opacity-90 shadow-[0_40px_40px_-15px_rgba(234,225,219,0.06)] flex items-center px-12 justify-between">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-serif italic text-[#D4AF37]">Eterna Sanctuary</span>
+</div>
+<div class="flex items-center gap-8">
+<div class="flex gap-6 font-['Noto_Serif'] tracking-wider uppercase text-xs">
+<a class="text-[#EAE1DB] opacity-70 hover:opacity-100 hover:text-[#F2CA50] transition-all duration-300" href="#">Home</a>
+<a class="text-[#F2CA50] border-b border-[#D4AF37] pb-1" href="#">Funerárias</a>
+<a class="text-[#EAE1DB] opacity-70 hover:opacity-100 hover:text-[#F2CA50] transition-all duration-300" href="#">Sobre</a>
+<a class="text-[#EAE1DB] opacity-70 hover:opacity-100 hover:text-[#F2CA50] transition-all duration-300" href="#">Contato</a>
+</div>
+<div class="flex items-center gap-4 text-[#F2CA50]">
+<span class="material-symbols-outlined cursor-pointer hover:scale-95 transition-transform">search</span>
+<span class="material-symbols-outlined cursor-pointer hover:scale-95 transition-transform">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-28 pb-16 px-12 flex-1 max-w-7xl">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-16">
+<div class="space-y-4">
+<h2 class="text-5xl font-headline font-normal text-on-surface tracking-tight">Gestão de Funerárias</h2>
+<p class="text-on-surface-variant max-w-xl font-light leading-relaxed">
+                        Administre a rede de parceiros e santuários digitais. Garanta a excelência no atendimento e a integridade das homenagens prestadas.
+                    </p>
+</div>
+<button class="bg-gold-gradient text-on-primary px-8 py-3 rounded-md font-label font-bold text-sm tracking-wide shadow-xl flex items-center gap-2 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 600;">add</span>
+                    Nova Funerária
+                </button>
+</div>
+<!-- Filters Section -->
+<section class="bg-surface-container-low rounded-xl p-6 mb-8 flex flex-wrap items-center gap-6">
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant text-lg">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-sm pl-12 py-3 text-sm focus:ring-1 focus:ring-primary text-on-surface placeholder-on-surface-variant/40" placeholder="Buscar por nome ou CNPJ..." type="text"/>
+</div>
+<div class="w-64 relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant text-lg">location_on</span>
+<select class="w-full bg-surface-container-highest border-none rounded-sm pl-12 py-3 text-sm focus:ring-1 focus:ring-primary text-on-surface appearance-none">
+<option>Todas as Regiões</option>
+<option>São Paulo - Capital</option>
+<option>Rio de Janeiro - Sul</option>
+<option>Minas Gerais - Central</option>
+<option>Paraná - Litoral</option>
+</select>
+</div>
+<button class="px-6 py-3 text-primary-fixed-dim font-label text-sm font-semibold hover:bg-surface-container-high transition-colors">
+                    Limpar Filtros
+                </button>
+</section>
+<!-- Data Table -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="bg-surface-container-high text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-bold">
+<th class="px-8 py-5 font-medium">Nome do Estabelecimento</th>
+<th class="px-8 py-5 font-medium">Região</th>
+<th class="px-8 py-5 font-medium">Plano Atual</th>
+<th class="px-8 py-5 font-medium">Status</th>
+<th class="px-8 py-5 font-medium text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5" id="funerarias-tbody">
+<!-- Os dados serão carregados dinamicamente pelo JavaScript -->
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-8 py-6 border-t border-outline-variant/10 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Exibindo 3 de 42 funerárias cadastradas</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant/20 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 bg-primary/10 border border-primary/30 rounded-lg text-primary text-xs font-bold px-4">1</button>
+<button class="p-2 border border-outline-variant/20 rounded-lg text-xs px-4 hover:bg-surface-container-high transition-colors">2</button>
+<button class="p-2 border border-outline-variant/20 rounded-lg text-xs px-4 hover:bg-surface-container-high transition-colors">3</button>
+<button class="p-2 border border-outline-variant/20 rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Anchor -->
+<footer class="mt-auto bg-[#161310] w-full py-12 px-8 border-t border-[#EAE1DB]/5">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 max-w-7xl mx-auto">
+<div class="text-left">
+<div class="font-serif text-lg text-[#F2CA50]">VIRAR</div>
+<p class="font-['Manrope'] text-[10px] tracking-widest text-[#EAE1DB] opacity-50 uppercase mt-1"> 2024 VIRAR. Todos os direitos reservados.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-['Manrope'] text-xs tracking-widest text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Políticas de Privacidade</a>
+<a class="font-['Manrope'] text-xs tracking-widest text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Termos de Uso</a>
+<a class="font-['Manrope'] text-xs tracking-widest text-[#EAE1DB] opacity-50 hover:text-[#F2CA50] transition-colors" href="#">Compliance</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>
